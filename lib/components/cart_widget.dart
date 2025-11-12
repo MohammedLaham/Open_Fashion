@@ -55,7 +55,7 @@ class _CartWidgetState extends State<CartWidget> {
             ),
             Gap(10),
             SizedBox(
-              width: size.width * 0.6,
+              width: size.width * 0.5,
               child: CustomText(
                 text: widget.descp.toUpperCase(),
                 spacing: 2,

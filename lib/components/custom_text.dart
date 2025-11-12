@@ -31,6 +31,7 @@ class CustomText extends StatelessWidget {
         color: color,
         fontWeight: weight,
         height: height,
+        //عشان يحط نقط لو اختفى النص بسبب صغر المساحة
         overflow: TextOverflow.ellipsis,
         fontFamily: "TenorSans",
       ),

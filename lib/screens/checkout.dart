@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:openfashion/screens/place_order.dart';
-
 import '../components/cart_widget.dart';
 import '../components/custom_appbar.dart';
 import '../components/custom_button.dart';
@@ -10,19 +9,19 @@ import '../components/custom_text.dart';
 import '../components/header.dart';
 import '../core/colors.dart';
 
-
 class Checkout extends StatefulWidget {
   const Checkout({
     super.key,
     required this.image,
     required this.name,
     required this.price,
-    required this.descp,
+    required this.description,
   });
+
   final String image;
   final String name;
   final int price;
-  final String descp;
+  final String description;
 
   @override
   State<Checkout> createState() => _CheckoutState();
@@ -42,16 +41,16 @@ class _CheckoutState extends State<Checkout> {
             Header(title: "Checkout"),
 
             CartWidget(
-                image: widget.image,
-                name: widget.name,
-                descp: widget.descp,
-                price: widget.price,
-                qty: selectedQty,
-                onChanged: (v) {
-                  setState(() {
-                    selectedQty = v;
-                  });
-                },
+              image: widget.image,
+              name: widget.name,
+              descp: widget.description,
+              price: widget.price,
+              qty: selectedQty,
+              onChanged: (v) {
+                setState(() {
+                  selectedQty = v;
+                });
+              },
             ),
 
             promo(),
@@ -59,26 +58,34 @@ class _CheckoutState extends State<Checkout> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomText(text: "Est. Total",color: AppColors.primary),
-                CustomText(text: "\$ ${widget.price * selectedQty}",color: Colors.red.shade200),
+                CustomText(text: "Est. Total", color: AppColors.primary),
+                CustomText(
+                  text: "\$ ${widget.price * selectedQty}",
+                  color: Colors.red.shade200,
+                ),
               ],
             ),
             Gap(20),
             Button(
-                isSvgg: true,
-                title: "Checkout",
-                onTap: (){
-                  Navigator.push(context, MaterialPageRoute(builder: (c) {
-                    return PlaceOrder(
+              isSvgg: true,
+              title: "Checkout",
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (c) {
+                      return PlaceOrder(
                         image: widget.image,
                         name: widget.name,
-                        desp: widget.descp,
+                        desp: widget.description,
                         qty: selectedQty,
                         price: widget.price,
                         total: widget.price * selectedQty,
-                    );
-                  }));
-                },
+                      );
+                    },
+                  ),
+                );
+              },
             ),
             Gap(70),
           ],
@@ -88,8 +95,7 @@ class _CheckoutState extends State<Checkout> {
   }
 }
 
-
-Widget promo () {
+Widget promo() {
   return Column(
     children: [
       Gap(20),
@@ -97,9 +103,9 @@ Widget promo () {
       Gap(20),
       Row(
         children: [
-          SvgPicture.asset("assets/svgs/promo.svg",width: 28,),
+          SvgPicture.asset("assets/svgs/promo.svg", width: 28),
           Gap(20),
-          CustomText(text: "ADD Promo Code",color: AppColors.primary,),
+          CustomText(text: "ADD Promo Code", color: AppColors.primary),
         ],
       ),
       Gap(20),
@@ -107,11 +113,11 @@ Widget promo () {
       Gap(20),
       Row(
         children: [
-          SvgPicture.asset("assets/svgs/delivery.svg",width: 25,),
+          SvgPicture.asset("assets/svgs/delivery.svg", width: 25),
           Gap(20),
-          CustomText(text: "Delivery",color: AppColors.primary),
+          CustomText(text: "Delivery", color: AppColors.primary),
           Spacer(),
-          CustomText(text: "FREE",color: AppColors.primary),
+          CustomText(text: "FREE", color: AppColors.primary),
           Gap(5),
         ],
       ),

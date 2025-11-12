@@ -67,36 +67,42 @@ class Home extends StatelessWidget {
                         itemBuilder: (context, index) {
                           final item = ProductModel.products[index];
                           return GestureDetector(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (c) => Checkout(
-                                  image: item.image,
-                                  name: item.name,
-                                  price: item.price,
-                                  descp: item.description,
-                                ),
-                              ),
-                            ),
+                            onTap: () =>
+                                Navigator.push(context, MaterialPageRoute(
+                                    builder: (context) =>
+                                        Checkout(image: item.image,
+                                            name: item.name,
+                                            price: item.price,
+                                            description: item.description))),
+                            //     Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //     builder: (c) => Checkout(
+                            //       image: item.image,
+                            //       name: item.name,
+                            //       price: item.price,
+                            //       description: item.description,
+                            //     ),
+                            //   ),
+                            // ),
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Image.asset(item.image),
-                                Gap(10),
-                                CustomText(text: item.name),
-                                CustomText(
-                                  text: item.description,
-                                  color: Colors.grey,
-                                ),
-                                Gap(9),
-                                CustomText(
-                                  text: "\$ ${item.price.toString()}",
-                                  color: Colors.red.shade200,
-                                  size: 20,
-                                ),
-                              ],
-                            ),
-                          );
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Image.asset(item.image),
+                              Gap(10),
+                              CustomText(text: item.name),
+                              CustomText(
+                                text: item.description,
+                                color: Colors.grey,
+                              ),
+                              Gap(9),
+                              CustomText(
+                                text: "\$ ${item.price.toString()}",
+                                color: Colors.red.shade200,
+                                size: 20,
+                              ),
+                            ],
+                          ),);
                         },
                       ),
                       //////////////////////////////////////
@@ -185,7 +191,7 @@ Widget about() {
         max: 3,
         height: 2.5,
         text:
-            "support@openui.design \n       +60 825 876 \n08:00 - 22:00 - Everyday",
+        "prog.khan.2002@gmail.com \n       +972 59510 7581 \n08:00 - 22:00 - Everyday",
       ),
       //////////////
       Gap(20),
